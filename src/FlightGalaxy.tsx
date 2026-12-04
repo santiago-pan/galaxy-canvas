@@ -159,14 +159,10 @@ function feather(image: HTMLImageElement, maxWidth = 1024) {
 }
 
 async function loadSky(): Promise<SkyObject[]> {
-  const [n1, n3, n4, n5, sun] = await Promise.all(
-    [
-      "nebula.jpeg",
-      "nebula3.jpeg",
-      "nebula4.jpeg",
-      "nebula5.jpeg",
-      "sun2.png",
-    ].map((name) => loadImage(imageUrl(name)))
+  const [n1, n3, n4, n5] = await Promise.all(
+    ["nebula.jpeg", "nebula3.jpeg", "nebula4.jpeg", "nebula5.jpeg"].map(
+      (name) => loadImage(imageUrl(name))
+    )
   );
 
   const sky: SkyObject[] = [];
@@ -188,17 +184,6 @@ async function loadSky(): Promise<SkyObject[]> {
       aspect: image.height / image.width,
     });
   });
-  if (sun) {
-    sky.push({
-      dir: normalize([-0.7, 0.25, 0.8]),
-      up: [0, 1, 0],
-      size: 0.12,
-      alpha: 1,
-      additive: true,
-      texture: sun,
-      aspect: sun.height / sun.width,
-    });
-  }
   return sky;
 }
 

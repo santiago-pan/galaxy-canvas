@@ -3,7 +3,7 @@ import "./FlightGalaxy.css";
 
 // Free-flight version of the galaxy: the camera sits at the origin and the
 // stars move around it. Arrows steer (yaw and pitch in the camera's own
-// frame, so you can loop freely), W and S change the throttle.
+// frame, so you can loop freely), A and D roll, W and S change the throttle.
 
 type Vec3 = [number, number, number];
 
@@ -17,7 +17,18 @@ type SkyObject = {
   aspect: number; // height / width
 };
 
+const STAR_SPRITES = [
+  "star1.png",
+  "star2.png",
+  "star3.png",
+  "star4.png",
+  "star5.png",
+  "star6.png",
+];
+
 const STAR_COUNT = 6000;
+const BRIGHT_STARS = 250; // this many stars also get a glow sprite
+const MAX_GLOW = 120; // largest glow sprite, in pixels
 const FIELD = 2000; // stars live in a cube of side 2 * FIELD around the camera
 const NEAR = 0.5;
 const MAX_SPEED = 2400; // world units per second at full throttle
@@ -25,6 +36,7 @@ const START_THROTTLE = 0.22;
 const THROTTLE_RATE = 0.35; // throttle change per second while W or S is held
 const SPEED_RESPONSE = 2.5; // how quickly the speed follows the throttle
 const TURN_RATE = 1.0; // radians per second at full input
+const ROLL_RATE = 1.4; // radians per second while A or D is held
 const TURN_RESPONSE = 5; // how quickly turning follows the arrow keys
 const STREAK_TIME = 0.05; // seconds of motion each star streak shows
 const MAX_STAR_RADIUS = 3.5;
@@ -48,6 +60,8 @@ const STEER_KEYS = new Set([
   "ArrowRight",
   "KeyW",
   "KeyS",
+  "KeyA",
+  "KeyD",
 ]);
 
 function imageUrl(name: string) {
@@ -145,14 +159,13 @@ function feather(image: HTMLImageElement, maxWidth = 1024) {
 }
 
 async function loadSky(): Promise<SkyObject[]> {
-  const [n1, n3, n4, n5, sun, planet] = await Promise.all(
+  const [n1, n3, n4, n5, sun] = await Promise.all(
     [
       "nebula.jpeg",
       "nebula3.jpeg",
       "nebula4.jpeg",
       "nebula5.jpeg",
       "sun2.png",
-      "planet.png",
     ].map((name) => loadImage(imageUrl(name)))
   );
 
@@ -186,18 +199,14 @@ async function loadSky(): Promise<SkyObject[]> {
       aspect: sun.height / sun.width,
     });
   }
-  if (planet) {
-    sky.push({
-      dir: normalize([0.55, -0.3, 0.9]),
-      up: [0, 1, 0],
-      size: 0.06,
-      alpha: 1,
-      additive: false,
-      texture: planet,
-      aspect: planet.height / planet.width,
-    });
-  }
   return sky;
+}
+
+async function loadStarSprites(): Promise<HTMLImageElement[]> {
+  const images = await Promise.all(
+    STAR_SPRITES.map((name) => loadImage(imageUrl(name)))
+  );
+  return images.filter((image): image is HTMLImageElement => image !== null);
 }
 
 export default function FlightGalaxy() {
@@ -235,14 +244,20 @@ export default function FlightGalaxy() {
     let speed = speedFor(throttle);
     let yawVel = 0;
     let pitchVel = 0;
+    let rollVel = 0;
 
     let sky: SkyObject[] = [];
+    let sprites: HTMLImageElement[] = [];
     let cancelled = false;
     loadSky().then((loaded) => {
-      if (!cancelled) {
-        sky = loaded;
-      }
+      if (!cancelled) sky = loaded;
     });
+    loadStarSprites().then((loaded) => {
+      if (!cancelled) sprites = loaded;
+    });
+    const spriteOf = Array.from({ length: BRIGHT_STARS }, () =>
+      Math.floor(Math.random() * STAR_SPRITES.length)
+    );
 
     const keys = new Set<string>();
     const onKeyDown = (e: KeyboardEvent) => {
@@ -301,11 +316,15 @@ export default function FlightGalaxy() {
         (keys.has("ArrowRight") ? 1 : 0) - (keys.has("ArrowLeft") ? 1 : 0);
       const pitchIn =
         (keys.has("ArrowUp") ? 1 : 0) - (keys.has("ArrowDown") ? 1 : 0);
+      const rollIn = (keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0);
       const ease = Math.min(1, TURN_RESPONSE * dt);
       yawVel += (yawIn * TURN_RATE - yawVel) * ease;
       pitchVel += (pitchIn * TURN_RATE - pitchVel) * ease;
+      rollVel += (rollIn * ROLL_RATE - rollVel) * ease;
       turn(f, r, yawVel * dt);
       turn(f, u, pitchVel * dt);
+      // Rolling right tips the up vector towards the right.
+      turn(u, r, rollVel * dt);
 
       // Keep the frame orthonormal despite rounding drift.
       f = normalize(f);
@@ -374,6 +393,7 @@ export default function FlightGalaxy() {
       const [u0, u1, u2] = u;
       const streak = speed * STREAK_TIME;
       const fieldSq = FIELD * FIELD;
+      const glows: { x: number; y: number; size: number; alpha: number; sprite: number }[] = [];
       ctx.lineCap = "round";
       for (let i = 0; i < STAR_COUNT; i++) {
         const j = i * 3;
@@ -422,7 +442,31 @@ export default function FlightGalaxy() {
             ctx.fill();
           }
         }
+
+        if (i < BRIGHT_STARS && sprites.length > 0) {
+          glows.push({
+            x: sx,
+            y: sy,
+            size: Math.min(MAX_GLOW, Math.max(16, sizes[i] * k * 40)),
+            alpha: Math.min(1, fade * 1.4),
+            sprite: spriteOf[i] % sprites.length,
+          });
+        }
       }
+
+      // Glow sprites for the bright stars, added on top as light.
+      ctx.globalCompositeOperation = "lighter";
+      for (const g of glows) {
+        ctx.globalAlpha = g.alpha;
+        ctx.drawImage(
+          sprites[g.sprite],
+          g.x - g.size / 2,
+          g.y - g.size / 2,
+          g.size,
+          g.size
+        );
+      }
+      ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
     };
 
@@ -463,9 +507,26 @@ export default function FlightGalaxy() {
     <div className="flight">
       <canvas ref={canvasRef} />
       <div className="flight-reticle" aria-hidden="true" />
-      <a className="flight-back" href="#home">
-        ← Home
-      </a>
+      <div className="flight-card">
+        <h1>Santiago Pan Carneiro</h1>
+        <p>A randomly generated galaxy, rendered on canvas.</p>
+        <div className="flight-links">
+          <a
+            href="https://www.linkedin.com/in/santiagopancarneiro"
+            rel="noreferrer"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/santiago-pan"
+            rel="noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
       <div className="flight-hud">
         <div className="flight-speed">
           <span>Speed</span>
@@ -479,6 +540,9 @@ export default function FlightGalaxy() {
           <kbd>↑</kbd>
           <kbd>↓</kbd>
           <kbd>→</kbd> steer
+          <br />
+          <kbd>A</kbd>
+          <kbd>D</kbd> spin
           <br />
           <kbd>W</kbd> faster · <kbd>S</kbd> slower
         </p>

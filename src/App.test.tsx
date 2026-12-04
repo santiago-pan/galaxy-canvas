@@ -1,9 +1,9 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("renders the name and links", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText("Santiago Pan Carneiro")).toBeInTheDocument();
+  expect(screen.getByText("LinkedIn")).toBeInTheDocument();
+  expect(screen.getByText("GitHub")).toBeInTheDocument();
 });

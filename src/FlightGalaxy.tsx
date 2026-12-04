@@ -225,7 +225,9 @@ export default function FlightGalaxy() {
     let r: Vec3 = [1, 0, 0];
     let u: Vec3 = [0, 1, 0];
 
-    let throttle = START_THROTTLE;
+    // Start still for visitors who ask for less motion.
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let throttle = reduceMotion ? 0 : START_THROTTLE;
     let speed = speedFor(throttle);
     let yawVel = 0;
     let pitchVel = 0;
@@ -492,26 +494,6 @@ export default function FlightGalaxy() {
     <div className="flight">
       <canvas ref={canvasRef} />
       <div className="flight-reticle" aria-hidden="true" />
-      <div className="flight-card">
-        <h1>Santiago Pan Carneiro</h1>
-        <p>A randomly generated galaxy, rendered on canvas.</p>
-        <div className="flight-links">
-          <a
-            href="https://www.linkedin.com/in/santiagopancarneiro"
-            rel="noreferrer"
-            target="_blank"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/santiago-pan"
-            rel="noreferrer"
-            target="_blank"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
       <div className="flight-hud">
         <div className="flight-speed">
           <span>Speed</span>

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import "./ProfileCard.css";
 
 const EMAIL = "santi.pan@gmail.com";
-const CV_URL = `${process.env.PUBLIC_URL}/cv/Santiago-Pan-Carneiro-CV.pdf`;
 const LINKEDIN_URL = "https://www.linkedin.com/in/santiagopancarneiro";
 const GITHUB_URL = "https://github.com/santiago-pan";
 const SOURCE_URL = "https://github.com/santiago-pan/galaxy-canvas";
@@ -89,9 +88,6 @@ export default function ProfileCard() {
       <div className="profile-actions">
         <a className="profile-button profile-button--primary" href={`mailto:${EMAIL}`}>
           Email me
-        </a>
-        <a className="profile-button" href={CV_URL} target="_blank" rel="noreferrer">
-          Download CV
         </a>
         <a className="profile-button" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
           LinkedIn

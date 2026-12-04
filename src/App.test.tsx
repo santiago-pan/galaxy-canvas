@@ -8,7 +8,6 @@ test("renders the profile card with contact links", () => {
     "href",
     "mailto:santi.pan@gmail.com"
   );
-  expect(screen.getByText("Download CV")).toBeInTheDocument();
   expect(screen.getByText("LinkedIn")).toBeInTheDocument();
   expect(screen.getByText("GitHub")).toBeInTheDocument();
 });

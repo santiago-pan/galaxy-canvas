@@ -364,6 +364,111 @@ h3 {
   color: var(--faint);
 }
 
+.section-intro {
+  margin: -24px 0 40px;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.section-more {
+  margin: 28px 0 0;
+  font-weight: 600;
+}
+
+/* Computer vision */
+.vision {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 28px;
+}
+
+.vision-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.vision-item:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.vision-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+  background: #000;
+}
+
+.vision-body {
+  padding: 24px 28px 28px;
+}
+
+.vision-item h3 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text);
+}
+
+.vision-item p {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.page .vision-tags {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* Core engineering */
+.core {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+
+.core-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.core-item .core-tag {
+  margin: 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.core-item h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.core-item p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.page .core-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
 /* Career */
 .career {
   list-style: none;
@@ -506,11 +611,13 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project {
+  .project,
+  .vision-item {
     transition: none;
   }
 
-  .project:hover {
+  .project:hover,
+  .vision-item:hover {
     transform: none;
   }
 }

@@ -53,8 +53,99 @@ const PROJECTS: Project[] = [
 const MORE_PROJECTS = [
   { name: "Visor Catastral", url: "https://cadastre.pancarneiro.com", text: "Spanish parcels on a map, export to KML" },
   { name: "Drop the Drop", url: "https://dropthedrop.pancarneiro.com", text: "Arcade canvas game for kids" },
+  { name: "Spacebar Animals", url: "https://spacebar.pancarneiro.com", text: "First-words game for toddlers, EN and ES" },
   { name: "AI Drawing", url: "https://github.com/santiago-pan/ai-drawing", text: "Claude writes code that animates a scene" },
-  { name: "Pan Mule", url: "https://github.com/santiago-pan/pan-mule", text: "Native macOS P2P client in SwiftUI" },
+];
+
+const VISION_URL = "https://github.com/santiago-pan/computer_vision";
+
+// Each experiment runs a classic pipeline against a modern deep model.
+const VISION = [
+  {
+    name: "Lane detection",
+    url: `${VISION_URL}/tree/master/lane_detection`,
+    image: "lane-detection.jpg",
+    width: 800,
+    height: 225,
+    alt: "A motorway scene: the classic pipeline's lane points on the left, UFLDv2's lane lines on the right",
+    text: "A hand-tuned OpenCV pipeline (edges, bird’s-eye warp, histogram peaks) against UFLDv2: 6 ms against 22 ms a frame.",
+    tags: "OpenCV · PyTorch · UFLDv2",
+  },
+  {
+    name: "Shelf product detection",
+    url: `${VISION_URL}/tree/master/products_detector`,
+    image: "shelf-products.jpg",
+    width: 1200,
+    height: 278,
+    alt: "A supermarket shelf with juice cartons boxed by each method, side by side",
+    text: "Finds every package of a product from one photo: my 2019 AKAZE sliding window against OWLv2 + DINOv2 + LightGlue.",
+    tags: "OpenCV · PyTorch · AKAZE · DINOv2 · LightGlue",
+  },
+  {
+    name: "Licence plate reading",
+    url: `${VISION_URL}/tree/master/plate_number`,
+    image: "plate-reader.jpg",
+    width: 1200,
+    height: 260,
+    alt: "A car photographed with rising noise, and which plate characters each reader got right",
+    text: "A rebuilt 2004-style plate reader (edges, segmentation, template matching) against a YOLO detector with a transformer reader.",
+    tags: "OpenCV · YOLOv9 · ONNX · OCR",
+  },
+  {
+    name: "Neural style transfer",
+    url: `${VISION_URL}/tree/master/neural_style_transfer`,
+    image: "style-transfer.jpg",
+    width: 1200,
+    height: 330,
+    alt: "Photos repainted as Van Gogh and Hokusai by three methods",
+    text: "Repaints photos as Van Gogh, Hokusai or Munch: my 2019 TensorFlow optimisation against AdaIN and StyleID on Stable Diffusion.",
+    tags: "TensorFlow · PyTorch · VGG-19 · Stable Diffusion",
+  },
+];
+
+const CORE = [
+  {
+    tag: "Graphics",
+    name: "3D on a 2D canvas",
+    text: "This page’s starfield: 6,000 stars with a hand-written camera and perspective projection, no 3D library. Lanefall generates every world, star and sound in code.",
+    url: "https://github.com/santiago-pan/galaxy-canvas",
+    link: "galaxy-canvas",
+  },
+  {
+    tag: "Networking",
+    name: "Peer to peer, no backend",
+    text: "Sea Battle and Who Is Who connect two browsers directly over WebRTC. Pan Mule talks to the eDonkey2000 and Kad networks natively.",
+    url: "https://github.com/santiago-pan/battleship",
+    link: "battleship",
+  },
+  {
+    tag: "Real time",
+    name: "Fair reaction timing",
+    text: "Be Quick measures players’ reaction times over WebSockets, independent of connection lag and device speed, on a Node.js server on AWS.",
+    url: "https://github.com/santiago-pan/bequick",
+    link: "bequick",
+  },
+  {
+    tag: "Native apps",
+    name: "Swift and Android",
+    text: "Pan Mule is a native macOS app in Swift and SwiftUI. Vigo Cruises shipped on Google Play, written in Java with Dagger 2 and RxJava.",
+    url: "https://github.com/santiago-pan/pan-mule",
+    link: "pan-mule",
+  },
+  {
+    tag: "Audio",
+    name: "Sound from functions",
+    text: "Music as Functions: a zero-dependency synth where every sound is a function that renders a wave, and songs are code.",
+    url: "https://github.com/santiago-pan/music-as-functions",
+    link: "music-as-functions",
+  },
+  {
+    tag: "Infrastructure",
+    name: "I run what I build",
+    text: "Every product on this page is hosted by me on AWS: S3, CloudFront, Route 53, ACM certificates and Elastic Beanstalk.",
+    url: "https://github.com/santiago-pan",
+    link: "github.com/santiago-pan",
+  },
 ];
 
 const CAREER = [
@@ -68,11 +159,11 @@ const CAREER = [
 const SYSTEMS = [
   { name: "Lead", text: "Engineering leadership · Hiring and growing teams · Technology direction · Spanish & English" },
   { name: "Architect", text: "Solution architecture · AWS & cloud · Platform modernisation · Customer-experience platforms" },
-  { name: "Build", text: "AI / LLM platforms · Computer vision · TypeScript · React · Node.js · Swift" },
+  { name: "Build", text: "AI / LLM platforms · Computer vision: OpenCV, PyTorch, TensorFlow · TypeScript · React · Node.js · Python · Swift · Java" },
 ];
 
-function imageUrl(name: string) {
-  return `${process.env.PUBLIC_URL}/images/work/${name}`;
+function imageUrl(name: string, folder = "work") {
+  return `${process.env.PUBLIC_URL}/images/${folder}/${name}`;
 }
 
 type Props = {
@@ -89,6 +180,8 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
         </a>
         <nav className="nav" aria-label="Main">
           <a href="#work">Work</a>
+          <a href="#vision">Vision</a>
+          <a href="#engineering">Engineering</a>
           <a href="#career">Career</a>
           <a href={GITHUB_URL}>GitHub</a>
           <a className="button button--accent button--small" href={`mailto:${EMAIL}`}>
@@ -100,7 +193,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
       <main>
         <section id="top" className="wrap hero">
           <div className="hero-main">
-            <p className="mono eyebrow">Technology leader · Engineering · Architecture · AI</p>
+            <p className="mono eyebrow">Technology leader · Engineering · Computer vision · AI</p>
             <h1 className="hero-name">
               Santiago
               <br />
@@ -185,8 +278,60 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
             </div>
           </section>
 
+          <section id="vision" className="wrap section">
+            <p className="mono eyebrow">02 · Computer vision</p>
+            <h2>Teaching machines to see.</h2>
+            <p className="section-intro">
+              I spent years in computer vision R&amp;D, on driver-assistance systems at CTAG and
+              portable medical devices at IMAXDI. I still keep my hand in: each experiment below puts a
+              classic pipeline I built against today’s deep models, side by side.
+            </p>
+            <div className="vision">
+              {VISION.map((v) => (
+                <a key={v.name} className="vision-item" href={v.url}>
+                  <img
+                    src={imageUrl(v.image, "vision")}
+                    alt={v.alt}
+                    loading="lazy"
+                    width={v.width}
+                    height={v.height}
+                  />
+                  <div className="vision-body">
+                    <h3>{v.name} ↗</h3>
+                    <p>{v.text}</p>
+                    <p className="mono vision-tags">{v.tags}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <p className="section-more">
+              <a href={VISION_URL}>All nine computer vision projects on GitHub ↗</a>
+            </p>
+          </section>
+
+          <section id="engineering" className="wrap section">
+            <p className="mono eyebrow">03 · Core engineering</p>
+            <h2>Fundamentals, not just frameworks.</h2>
+            <p className="section-intro">
+              Leading engineers is easier when you know how the layers underneath work. Things I
+              have built from first principles:
+            </p>
+            <div className="core">
+              {CORE.map((c) => (
+                <div key={c.name} className="core-item">
+                  <p className="mono core-tag">{c.tag}</p>
+                  <h3>{c.name}</h3>
+                  <p>{c.text}</p>
+                  <a className="mono core-link" href={c.url}>
+                    {c.link} ↗
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <section id="career" className="wrap section">
-            <p className="mono eyebrow">02 · Flight log</p>
+            <p className="mono eyebrow">04 · Flight log</p>
             <h2>Research, then products, then teams.</h2>
             <ol className="career">
               {CAREER.map((c) => (
@@ -202,7 +347,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
           </section>
 
           <section className="wrap section">
-            <p className="mono eyebrow">03 · Systems</p>
+            <p className="mono eyebrow">05 · Systems</p>
             <div className="systems">
               {SYSTEMS.map((s) => (
                 <div key={s.name} className="system">

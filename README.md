@@ -1,8 +1,8 @@
 # galaxy-canvas
 
-The source of my homepage, [home.pancarneiro.com](https://home.pancarneiro.com): a 3D starfield you can fly through, with a short profile card on top.
+The source of my homepage and portfolio, [pancarneiro.com](https://pancarneiro.com): a 3D starfield you can fly through, behind a page about my work, the products I build and my career.
 
-![The homepage: the profile card over the starfield, with a nebula and the speed panel](./demo.png)
+![The homepage: my name and status card over the starfield](./demo.png)
 
 ## Flying
 
@@ -13,7 +13,7 @@ The source of my homepage, [home.pancarneiro.com](https://home.pancarneiro.com):
 | <kbd>A</kbd> <kbd>D</kbd> | Roll left / right |
 | <kbd>W</kbd> <kbd>S</kbd> | Faster / slower |
 
-The profile card folds down once you start flying; "More about me" opens it again. On touch screens the starfield just drifts and the key help is hidden. With "reduce motion" turned on in the system settings, the ship starts at a standstill.
+The keys only fly the ship while the top of the page is on screen; further down, the arrow keys scroll the page as usual. The speed bar and key help live in the status card. On touch screens the starfield just drifts and the key help is hidden. With "reduce motion" turned on in the system settings, the ship starts at a standstill.
 
 ## How it works
 
@@ -25,7 +25,7 @@ Everything is drawn by hand on a 2D `<canvas>`, with no 3D or animation library.
 - **Speed:** the throttle eases towards its target and maps to speed on a curve, so the low end is fine-grained. At speed, stars stretch into streaks.
 - **Sky:** nebula photos sit on a distant sphere as feathered billboards, blended additively. The brightest 250 stars get glow sprites.
 
-The main code is in [`src/FlightGalaxy.tsx`](src/FlightGalaxy.tsx) for the starfield and [`src/ProfileCard.tsx`](src/ProfileCard.tsx) for the card.
+The main code is in [`src/FlightGalaxy.tsx`](src/FlightGalaxy.tsx) for the starfield and [`src/Page.tsx`](src/Page.tsx) for the page. Project screenshots are in `public/images/work/`.
 
 ## Running it
 

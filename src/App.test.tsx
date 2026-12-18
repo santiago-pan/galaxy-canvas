@@ -1,13 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders the profile card with contact links", () => {
+test("renders the portfolio with contact links and projects", () => {
   render(<App />);
-  expect(screen.getByText("Santiago Pan Carneiro")).toBeInTheDocument();
-  expect(screen.getByText("Email me")).toHaveAttribute(
+  expect(
+    screen.getByRole("heading", { level: 1, name: /Santiago\s*Pan Carneiro/ })
+  ).toBeInTheDocument();
+  expect(screen.getAllByText("Email me")[0]).toHaveAttribute(
     "href",
     "mailto:santi.pan@gmail.com"
   );
-  expect(screen.getByText("LinkedIn")).toBeInTheDocument();
-  expect(screen.getByText("GitHub")).toBeInTheDocument();
+  expect(screen.getAllByText("LinkedIn").length).toBeGreaterThan(0);
+  expect(screen.getByText("Learn with Edu")).toBeInTheDocument();
+  expect(screen.getByText("One Pan Family Games")).toBeInTheDocument();
 });

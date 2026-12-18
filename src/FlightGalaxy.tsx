@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { RefObject, useEffect, useRef } from "react";
 import "./FlightGalaxy.css";
 
 // Free-flight version of the galaxy: the camera sits at the origin and the
@@ -194,10 +194,24 @@ async function loadStarSprites(): Promise<HTMLImageElement[]> {
   return images.filter((image): image is HTMLImageElement => image !== null);
 }
 
-export default function FlightGalaxy() {
+type Props = {
+  // The page draws the speed readout; the starfield only updates it.
+  speedFillRef?: RefObject<HTMLDivElement>;
+  speedTextRef?: RefObject<HTMLSpanElement>;
+};
+
+// The starfield fills the window behind the page. It only takes the flight
+// keys while the hero is on screen, so further down the arrow keys scroll.
+function steeringAllowed(target: EventTarget | null) {
+  if (window.scrollY > window.innerHeight * 0.5) {
+    return false;
+  }
+  const el = target as HTMLElement | null;
+  return !el || !el.closest?.("input, textarea, select, [contenteditable]");
+}
+
+export default function FlightGalaxy({ speedFillRef, speedTextRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const speedFillRef = useRef<HTMLDivElement | null>(null);
-  const speedTextRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -248,7 +262,7 @@ export default function FlightGalaxy() {
 
     const keys = new Set<string>();
     const onKeyDown = (e: KeyboardEvent) => {
-      if (STEER_KEYS.has(e.code)) {
+      if (STEER_KEYS.has(e.code) && steeringAllowed(e.target)) {
         keys.add(e.code);
         e.preventDefault();
       }
@@ -257,6 +271,9 @@ export default function FlightGalaxy() {
       keys.delete(e.code);
     };
     const onBlur = () => keys.clear();
+    const onScroll = () => {
+      if (!steeringAllowed(null)) keys.clear();
+    };
 
     let width = 0;
     let height = 0;
@@ -275,6 +292,7 @@ export default function FlightGalaxy() {
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
     window.addEventListener("resize", resize);
+    window.addEventListener("scroll", onScroll, { passive: true });
     resize();
 
     let lastShownThrottle = -1;
@@ -283,10 +301,10 @@ export default function FlightGalaxy() {
         return;
       }
       lastShownThrottle = throttle;
-      if (speedFillRef.current) {
+      if (speedFillRef?.current) {
         speedFillRef.current.style.width = `${(throttle * 100).toFixed(1)}%`;
       }
-      if (speedTextRef.current) {
+      if (speedTextRef?.current) {
         speedTextRef.current.textContent = `${Math.round(throttle * 100)}%`;
       }
     };
@@ -487,33 +505,13 @@ export default function FlightGalaxy() {
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [speedFillRef, speedTextRef]);
 
   return (
-    <div className="flight">
+    <div className="flight" aria-hidden="true">
       <canvas ref={canvasRef} />
-      <div className="flight-reticle" aria-hidden="true" />
-      <div className="flight-hud">
-        <div className="flight-speed">
-          <span>Speed</span>
-          <span ref={speedTextRef} />
-        </div>
-        <div className="flight-speed-track">
-          <div className="flight-speed-fill" ref={speedFillRef} />
-        </div>
-        <p className="flight-help">
-          <kbd>←</kbd>
-          <kbd>↑</kbd>
-          <kbd>↓</kbd>
-          <kbd>→</kbd> steer
-          <br />
-          <kbd>A</kbd>
-          <kbd>D</kbd> spin
-          <br />
-          <kbd>W</kbd> faster · <kbd>S</kbd> slower
-        </p>
-      </div>
     </div>
   );
 }

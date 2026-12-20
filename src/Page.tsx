@@ -59,11 +59,26 @@ const PROJECTS: Project[] = [
     alt: "The What The Mortgage calculator",
     text: "Dutch mortgage calculator: annuity vs. linear, NHG, tax deduction, rent vs. buy.",
   },
+  {
+    name: "Spantify",
+    url: "https://spantify.pancarneiro.com",
+    label: "spantify.pancarneiro.com",
+    image: "spantify.jpg",
+    alt: "The Spantify player deck: a green LCD with a live spectrum analyser and VU meters",
+    text: "My music player, styled as a retro hardware deck: live spectrum, oscilloscope and VU meters, installable as a PWA and streaming from S3. The library is private.",
+  },
+  {
+    name: "Drop the Drop",
+    url: "https://dropthedrop.pancarneiro.com",
+    label: "play",
+    image: "dropthedrop.jpg",
+    alt: "Drop the Drop: a rain cloud above a garden of bamboo and mushrooms",
+    text: "Arcade canvas game for kids: steer a rain cloud and drop water on the mosquitoes.",
+  },
 ];
 
 const MORE_PROJECTS = [
   { name: "Visor Catastral", url: "https://cadastre.pancarneiro.com", text: "Spanish parcels on a map, export to KML" },
-  { name: "Drop the Drop", url: "https://dropthedrop.pancarneiro.com", text: "Arcade canvas game for kids" },
   { name: "Spacebar Animals", url: "https://spacebar.pancarneiro.com", text: "First-words game for toddlers, EN and ES" },
   { name: "AI Drawing", url: "https://github.com/santiago-pan/ai-drawing", text: "Claude writes code that animates a scene" },
 ];

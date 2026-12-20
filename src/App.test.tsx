@@ -12,6 +12,7 @@ test("renders the portfolio with contact links and projects", () => {
   );
   expect(screen.getAllByText("LinkedIn").length).toBeGreaterThan(0);
   expect(screen.getByText("Voyage")).toBeInTheDocument();
+  expect(screen.getByText("Spantify")).toBeInTheDocument();
   expect(screen.getByText("Learn with Edu")).toBeInTheDocument();
   expect(screen.getByText("One Pan Family Games")).toBeInTheDocument();
 });

@@ -15,6 +15,17 @@ type Project = {
   text: string;
 };
 
+// The flagship gets a full-width card above the grid.
+const FEATURED = {
+  name: "Voyage",
+  url: "https://voyage.pancarneiro.com",
+  label: "voyage.pancarneiro.com",
+  image: "voyage.jpg",
+  alt: "Voyage: a trail of glowing notes winds between planets above a piano keyboard",
+  text: "Classical piano and original compositions as journeys through space. Every star on the trail is a note: it brightens as the hammer strikes and fades as the string dies away. 27 interactive journeys, a synchronized keyboard and cinematic films.",
+  modes: "Immerse · Score · Cinema",
+};
+
 const PROJECTS: Project[] = [
   {
     name: "Learn with Edu",
@@ -255,6 +266,18 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
             <p className="mono eyebrow">01 · Missions</p>
             <h2>Live products, built and run by me, end to end.</h2>
             <div className="projects">
+              <a className="project featured" href={FEATURED.url}>
+                <img src={imageUrl(FEATURED.image)} alt={FEATURED.alt} width={1200} height={627} />
+                <div className="project-body">
+                  <p className="mono featured-tag">Latest · music meets the stars</p>
+                  <div className="project-head">
+                    <h3>{FEATURED.name}</h3>
+                    <span className="mono project-link">{FEATURED.label} ↗</span>
+                  </div>
+                  <p>{FEATURED.text}</p>
+                  <p className="mono featured-modes">{FEATURED.modes}</p>
+                </div>
+              </a>
               {PROJECTS.map((p) => (
                 <a key={p.name} className="project" href={p.url}>
                   <img src={imageUrl(p.image)} alt={p.alt} loading="lazy" width={960} height={600} />

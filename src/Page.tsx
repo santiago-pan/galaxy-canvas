@@ -15,16 +15,31 @@ type Project = {
   text: string;
 };
 
-// The flagship gets a full-width card above the grid.
-const FEATURED = {
-  name: "Voyage",
-  url: "https://voyage.pancarneiro.com",
-  label: "voyage.pancarneiro.com",
-  image: "voyage.jpg",
-  alt: "Voyage: a trail of glowing notes winds between planets above a piano keyboard",
-  text: "Classical piano and original compositions as journeys through space. Every star on the trail is a note: it brightens as the hammer strikes and fades as the string dies away. 27 interactive journeys, a synchronized keyboard and cinematic films.",
-  modes: "Immerse · Score · Cinema",
-};
+// Flagships get a full-width card each, above the grid.
+const FEATURED = [
+  {
+    name: "Voyage",
+    tag: "Music meets the stars",
+    url: "https://voyage.pancarneiro.com",
+    label: "voyage.pancarneiro.com",
+    image: "voyage.jpg",
+    alt: "Voyage: a trail of glowing notes winds between planets above a piano keyboard",
+    text: "Classical piano and original compositions as journeys through space. Every star on the trail is a note: it brightens as the hammer strikes and fades as the string dies away. 27 interactive journeys, a synchronized keyboard and cinematic films.",
+    modes: "Immerse · Score · Cinema",
+    height: 627,
+  },
+  {
+    name: "Orchestra",
+    tag: "Latest · a concert hall in 3D",
+    url: "https://orchestra.pancarneiro.com",
+    label: "orchestra.pancarneiro.com",
+    image: "orchestra.jpg",
+    alt: "Orchestra: string players bowing on a concert hall stage, with the winds, timpani and organ behind them",
+    text: "A virtual symphony orchestra playing Beethoven, Brahms, Bach, Grieg and Purcell. Up to 68 players, built note by note from real instrument recordings. Change your seat and both the view and the sound move with you. The hall and every musician are shaped in code.",
+    modes: "Python · NumPy · SciPy · three.js",
+    height: 630,
+  },
+];
 
 const PROJECTS: Project[] = [
   {
@@ -281,18 +296,20 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
             <p className="mono eyebrow">01 · Missions</p>
             <h2>Live products, built and run by me, end to end.</h2>
             <div className="projects">
-              <a className="project featured" href={FEATURED.url}>
-                <img src={imageUrl(FEATURED.image)} alt={FEATURED.alt} width={1200} height={627} />
-                <div className="project-body">
-                  <p className="mono featured-tag">Latest · music meets the stars</p>
-                  <div className="project-head">
-                    <h3>{FEATURED.name}</h3>
-                    <span className="mono project-link">{FEATURED.label} ↗</span>
+              {FEATURED.map((p) => (
+                <a key={p.name} className="project featured" href={p.url}>
+                  <img src={imageUrl(p.image)} alt={p.alt} loading="lazy" width={1200} height={p.height} />
+                  <div className="project-body">
+                    <p className="mono featured-tag">{p.tag}</p>
+                    <div className="project-head">
+                      <h3>{p.name}</h3>
+                      <span className="mono project-link">{p.label} ↗</span>
+                    </div>
+                    <p>{p.text}</p>
+                    <p className="mono featured-modes">{p.modes}</p>
                   </div>
-                  <p>{FEATURED.text}</p>
-                  <p className="mono featured-modes">{FEATURED.modes}</p>
-                </div>
-              </a>
+                </a>
+              ))}
               {PROJECTS.map((p) => (
                 <a key={p.name} className="project" href={p.url}>
                   <img src={imageUrl(p.image)} alt={p.alt} loading="lazy" width={960} height={600} />

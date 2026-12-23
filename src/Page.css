@@ -373,7 +373,7 @@ h3 {
     border-right: 1px solid var(--line);
   }
 
-  /* The second flagship mirrors the first */
+  /* Flagship cards alternate sides */
   .project.featured:nth-child(even) {
     flex-direction: row-reverse;
   }

@@ -304,8 +304,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
 
         <div className="body">
           <section id="work" className="wrap section">
-            <p className="mono eyebrow">01 · Missions</p>
-            <h2>Live products, built and run by me, end to end.</h2>
+            <h2 className="section-line">A collection of ideas I never thought I would have time to build.</h2>
             <div className="projects">
               {FEATURED.map((p) => (
                 <a key={p.name} className="project featured" href={p.url}>
@@ -345,8 +344,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
           </section>
 
           <section id="vision" className="wrap section">
-            <p className="mono eyebrow">02 · Computer vision</p>
-            <h2>Teaching machines to see.</h2>
+            <h2 className="mono eyebrow">Computer vision</h2>
             <p className="section-intro">
               I spent years in computer vision R&amp;D, on driver-assistance systems at CTAG and
               portable medical devices at IMAXDI. I still keep my hand in: each experiment below puts a
@@ -376,8 +374,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
           </section>
 
           <section id="engineering" className="wrap section">
-            <p className="mono eyebrow">03 · Core engineering</p>
-            <h2>Fundamentals, not just frameworks.</h2>
+            <h2 className="mono eyebrow">Core engineering</h2>
             <p className="section-intro">
               Leading engineers is easier when you know how the layers underneath work. Things I
               have built from first principles:
@@ -397,8 +394,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
           </section>
 
           <section id="career" className="wrap section">
-            <p className="mono eyebrow">04 · Flight log</p>
-            <h2>Research, then products, then teams.</h2>
+            <h2 className="mono eyebrow">Career</h2>
             <ol className="career">
               {CAREER.map((c) => (
                 <li key={c.name} className={c.now ? "career-item career-item--now" : "career-item"}>
@@ -413,7 +409,7 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
           </section>
 
           <section className="wrap section">
-            <p className="mono eyebrow">05 · Systems</p>
+            <h2 className="mono eyebrow">Skills</h2>
             <div className="systems">
               {SYSTEMS.map((s) => (
                 <div key={s.name} className="system">
@@ -426,7 +422,6 @@ export default function Page({ speedFillRef, speedTextRef }: Props) {
         </div>
 
         <section className="wrap contact">
-          <h2>Let’s build what’s next.</h2>
           <p>
             Looking for someone to lead engineering, shape architecture or bring AI into your
             product? Let’s talk.
